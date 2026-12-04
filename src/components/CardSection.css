@@ -1,0 +1,11 @@
+.movie-poster {
+  height: 550px;
+  object-fit: cover;
+  transition: transform 0.3s;   
+}
+
+.movie-poster:hover {
+  transform: scale(1.1);
+  position: relative;           
+  z-index: 2;                  
+}

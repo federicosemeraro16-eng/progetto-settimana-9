@@ -1,11 +1,11 @@
-import { Row,Dropdown,Col } from "react-bootstrap"
+import { Row, Dropdown, Col } from "react-bootstrap"
 
 
 
 const FilterSection = () => {
   return (
-    <section className="px-4 mt-3">
-      <Row>
+    <section className="px-4 mt-3 mb-4">
+      <Row className="mt-3">
         <Col className="d-flex align-items-center">
           <h2 className="mb-0 me-3 fw-bold">Tv Shows</h2>
           <Dropdown>
@@ -21,8 +21,8 @@ const FilterSection = () => {
           </Dropdown>
         </Col>
         <Col className="text-end">
-        <i className="bi bi-grid-fill"></i>
-        <i className="bi bi-grid-3x3-gap-fill ms-3"></i>
+          <i className="bi bi-grid-fill"></i>
+          <i className="bi bi-grid-3x3-gap-fill ms-3"></i>
         </Col>
       </Row>
     </section>
