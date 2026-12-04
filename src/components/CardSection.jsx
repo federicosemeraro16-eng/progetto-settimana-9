@@ -1,7 +1,8 @@
 import { Component } from "react";
-import { Row, Col, Spinner, Alert,Container } from "react-bootstrap";
+import { Row, Spinner, Alert, Container } from "react-bootstrap";
 import { baseUrlOmdb } from "../config/config";
 import './CardSection.css';
+import SingleMovie from "./SingleMovie";
 
 
 class CardSection extends Component {
@@ -15,16 +16,18 @@ class CardSection extends Component {
   fetchMovies = async () => {
     try {
       this.setState({ isLoading: true })
-      this.setState({error:null})
+      this.setState({ error: null })
       const response = await fetch(`${baseUrlOmdb}&s=${this.props.saga}`);
       if (!response.ok) {
         throw new Error(`Error: ${response.status}`)
       }
       const data = await response.json();
-      if(data.Response === "False"){
+      if (data.Response === "False") {
         throw new Error(`Error:${data.Error}`)
       }
-      this.setState({ film: data.Search.slice(0, this.props.limit) })
+      this.setState({
+        film: data.Search.filter((movie) => movie.Poster !== "N/A").slice(0, this.props.limit),
+      });
     } catch (errore) {
 
       this.setState({ error: errore.message })
@@ -47,9 +50,9 @@ class CardSection extends Component {
         <h3 className="fs-5 mb-2">{this.props.title}</h3>
         {this.state.isLoading && (
           <Container className="d-flex justify-content-center my-4">
-          <Spinner animation="border" role="status">
-            <span className="visually-hidden">Loading...</span>
-          </Spinner>
+            <Spinner animation="border" role="status">
+              <span className="visually-hidden">Loading...</span>
+            </Spinner>
           </Container>
         )}
         {this.state.error && (
@@ -62,9 +65,7 @@ class CardSection extends Component {
         )}
         <Row className="g-2">
           {this.state.film.map((movie) => (
-            <Col sm={6} lg={4} xl={2} key={movie.imdbID}>
-              <img src={movie.Poster} className="w-100 movie-poster" alt={`Image file ${movie.Title}`} />
-            </Col>
+            <SingleMovie key={movie.imdbID} movie={movie} />
           ))}
         </Row>
       </section>
