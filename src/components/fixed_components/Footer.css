@@ -1,0 +1,13 @@
+.myFooter{
+  max-width: 900px;
+}
+
+.footer-link {
+  color: #757575;
+  cursor: pointer;
+}
+
+.footer-link:hover {
+  color: white;
+  text-decoration: underline;
+}
